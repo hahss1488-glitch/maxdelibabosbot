@@ -1,0 +1,6 @@
+import { DEFAULT_REGION, ENG_TO_RUS, RUS_LETTERS } from '../config/services.js';
+export function formatMoney(amount){ return `${Number(amount||0).toLocaleString('ru-RU')}₽`; }
+export function normalizeCarNumber(text=''){ const allowed=RUS_LETTERS+'0123456789'; return String(text).trim().toUpperCase().replace(/[\s\-_]/g,'').split('').map(c=>ENG_TO_RUS[c]||c).filter(c=>allowed.includes(c)).join(''); }
+export function validateCarNumber(text){ const n=normalizeCarNumber(text); if(!n) return [false,'','Введите номер машины']; let full=n; if (/^[АВЕКМНОРСТУХ]\d{3}[АВЕКМНОРСТУХ]{2}$/.test(full)) full+=DEFAULT_REGION; if(!/^[АВЕКМНОРСТУХ]\d{3}[АВЕКМНОРСТУХ]{2}\d{2,3}$/.test(full)) return [false,n,'Номер должен быть в формате А123ВС или А123ВС797']; return [true,full,'']; }
+export function plainServiceName(name){ return String(name||'').replace(/^[^0-9A-Za-zА-Яа-я]+\s*/u,'').trim(); }
+export function splitText(text, max=4000){ const s=String(text ?? ''); if(s.length<=max) return [s]; const chunks=[]; let rest=s; while(rest.length>max){ let idx=rest.lastIndexOf('\n', max); if(idx<max*0.5) idx=rest.lastIndexOf(' ', max); if(idx<max*0.5) idx=max; chunks.push(rest.slice(0,idx).trimEnd()); rest=rest.slice(idx).trimStart(); } if(rest) chunks.push(rest); return chunks; }

@@ -1,0 +1,3 @@
+import 'dotenv/config';
+export const config = { token: process.env.MAX_BOT_TOKEN || '', usePolling: String(process.env.MAX_USE_POLLING || 'false') === 'true', webhookPath: process.env.MAX_WEBHOOK_PATH || '/webhook/max', webhookUrl: process.env.MAX_WEBHOOK_URL || '', port: Number(process.env.PORT || 3000), dbPath: process.env.DB_PATH || 'service_bot.db', adminIds: new Set((process.env.ADMIN_MAX_IDS || '').split(',').map((x)=>Number(x.trim())).filter(Boolean)), appTimezone: process.env.APP_TIMEZONE || 'Europe/Moscow', rateLimitRps: Number(process.env.RATE_LIMIT_RPS || 30), logLevel: process.env.LOG_LEVEL || 'info' };
+if (!config.token && process.env.NODE_ENV !== 'test') console.warn('MAX_BOT_TOKEN is empty');
