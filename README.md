@@ -1,6 +1,6 @@
 # MAX Delibabos Bot
 
-Node.js MAX messenger bot for service accounting. Telegram runtime was removed; the bot uses official `@maxhub/max-bot-api`.
+Node.js MAX messenger bot for service accounting. Entry point: `bot.js`; implementation lives in `src/`. Telegram runtime was removed; the bot uses official `@maxhub/max-bot-api`.
 
 ## Local run
 ```bash
@@ -8,6 +8,7 @@ cp .env.example .env
 # fill MAX_BOT_TOKEN
 npm install
 npm run dev
+# или напрямую: node bot.js
 ```
 
 `MAX_USE_POLLING=true` is only for local development.
