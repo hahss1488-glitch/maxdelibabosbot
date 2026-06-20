@@ -1,4 +1,5 @@
-python-telegram-bot==20.7
+# Python runtime is no longer used by the MAX bot.
+# The production bot is Node.js and uses @maxhub/max-bot-api; see package.json.
 fastapi
 uvicorn[standard]
 pydantic

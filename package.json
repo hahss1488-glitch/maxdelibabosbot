@@ -1,0 +1,25 @@
+{
+  "name": "maxdelibabosbot",
+  "version": "2026.6.18-max",
+  "description": "MAX messenger bot for car service accounting",
+  "type": "module",
+  "main": "bot.js",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "start": "node bot.js",
+    "dev": "MAX_USE_POLLING=true node src/index.js",
+    "webhook": "MAX_USE_POLLING=false node src/index.js",
+    "check": "node --check bot.js && node --check src/index.js && node --check src/handlers/router.js && node --check src/services/business.js && node --check src/services/planning.js && node --check src/ui/keyboards.js && node --check src/db/repository.js && node --check src/db/schema.js"
+  },
+  "dependencies": {
+    "@maxhub/max-bot-api": "^0.2.2",
+    "better-sqlite3": "^11.10.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pino": "^9.6.0",
+    "pino-pretty": "^13.0.0"
+  },
+  "devDependencies": {}
+}
